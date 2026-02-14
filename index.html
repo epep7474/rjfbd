@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RzxCn • Jual Beli All Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 20%, #0a1928, #03070e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* Card Utama */
+        .profile-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(5, 15, 25, 0.85);
+            backdrop-filter: blur(10px);
+            border: 2px solid #00a6ff;
+            box-shadow: 0 0 30px rgba(0, 166, 255, 0.3), inset 0 0 15px rgba(0, 166, 255, 0.2);
+            border-radius: 40px 40px 30px 30px;
+            padding: 2rem 1.8rem 2.2rem;
+            transition: all 0.3s ease;
+            color: #eef5ff;
+        }
+
+        .profile-card:hover {
+            box-shadow: 0 0 50px #00a6ff80, inset 0 0 20px cyan;
+            border-color: cyan;
+        }
+
+        /* Header Logo + Nama */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #0e3b5e;
+            padding-bottom: 1.2rem;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: #0b1f2f;
+            border: 3px solid #00d4ff;
+            box-shadow: 0 0 20px #00d4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: url('https://files.catbox.moe/m2j2jj.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #0f2b3b;
+        }
+
+        .title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #00a6ff, 0 0 25px #0077ff;
+            background: linear-gradient(135deg, #b0e0ff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .title .badge {
+            background: #002b4d;
+            color: #7bc9ff;
+            font-size: 0.8rem;
+            font-weight: 400;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #00b7ff;
+            display: inline-block;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* Divider Glow */
+        .divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #00a6ff, cyan, #00a6ff, transparent);
+            width: 80%;
+            margin: 1.5rem auto 2rem;
+            border-radius: 10px;
+            filter: blur(1px);
+        }
+
+        /* Perkenalan */
+        .intro-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .greeting span {
+            color: #00d0ff;
+            text-shadow: 0 0 10px cyan;
+            font-weight: 700;
+        }
+
+        .intro-text {
+            background: linear-gradient(145deg, #021a2b, #00101c);
+            padding: 1.2rem;
+            border-radius: 30px;
+            border: 2px solid #0088ff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 0.5rem;
+            box-shadow: inset 0 0 15px #003366;
+        }
+
+        .intro-text strong {
+            color: #4dc3ff;
+            font-weight: 600;
+        }
+
+        .intro-text .jb-text {
+            color: #7fc9ff;
+            font-weight: 400;
+        }
+
+        /* Penjelasan Jual Beli (JB) */
+        .jb-section {
+            background: #02101c;
+            border: 2px solid #0077be;
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: inset 0 0 20px #00356b, 0 10px 15px #00000080;
+        }
+
+        .jb-title {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            color: #00ccff;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px cyan;
+        }
+
+        .jb-title span {
+            font-size: 2rem;
+        }
+
+        .jb-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #e0f0ff;
+            background: #041c2b70;
+            padding: 1rem;
+            border-radius: 20px;
+            border: 1px solid #0080ff80;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            background: #011a28;
+            padding: 1rem;
+            border-radius: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #e0f0ff;
+            border-bottom: 1px dashed #0e4b75;
+            padding-bottom: 0.5rem;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-icon {
+            color: #00f7ff;
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        /* Contact */
+        .contact {
+            background: #001d33;
+            border-radius: 60px 60px 30px 30px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0 1rem;
+            border: 2px solid #0088ff;
+            box-shadow: 0 0 20px #0080ff;
+        }
+
+        .contact-label {
+            color: #9acdff;
+            font-weight: 400;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-number {
+            background: black;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #00f7ff;
+            text-decoration: none;
+            border: 2px solid cyan;
+            box-shadow: 0 0 15px #00ffff;
+            transition: 0.2s;
+            word-break: break-all;
+            text-align: center;
+        }
+
+        .contact-number:hover {
+            background: #00ffff22;
+            color: white;
+            box-shadow: 0 0 30px cyan;
+            transform: scale(1.02);
+        }
+
+        /* Kerjasama */
+        .cooperation {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #bbe1ff;
+            margin: 1.5rem 0 0.5rem;
+            padding: 0.8rem;
+            border: 2px dotted #00a6ff;
+            border-radius: 50px;
+            background: #001e33;
+        }
+
+        .cooperation span {
+            color: #00e0ff;
+            font-weight: 600;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            text-align: center;
+            color: #3d688b;
+            margin-top: 2rem;
+            border-top: 1px solid #103857;
+            padding-top: 1rem;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <!-- Logo + Nama -->
+        <div class="logo-container">
+            <div class="logo" title="RzxCn Logo"></div>
+            <div class="title">
+                <h1>RzxCn</h1>
+                <span class="badge">✦ JB ALL GAME ✦</span>
+            </div>
+        </div>
+
+        <!-- Divider Glow -->
+        <div class="divider"></div>
+
+        <!-- PERKENALAN -->
+        <div class="intro-section">
+            <div class="greeting">
+                Hy, saya <span>RzxCn</span>
+            </div>
+            <div class="intro-text">
+                <strong>Perkenalkan saya RzxCn</strong>, saya <span class="jb-text">JB all game</span> yang baru terbit 🔥<br>
+                Game terbaru? pasti saya punya. harga merakyat, proses kilat, dan pastinya trusted.
+            </div>
+        </div>
+
+        <!-- Penjelasan Jual Beli -->
+        <div class="jb-section">
+            <div class="jb-title">
+                <span>💎</span> JUAL BELI GAME <span>💎</span>
+            </div>
+            <div class="jb-description">
+                <div style="text-align: center; margin-bottom: 0.5rem;">Jual Beli All Game Termurah & Tercepat</div>
+                <div class="service-list">
+                    <div class="service-item">
+                        <span class="service-icon">🎮</span>
+                        <span>Game AAA terbaru - ready stock, langsung kirim</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">⚡</span>
+                        <span>Proses instant - begitu transfer, game langsung dikirim</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🛡️</span>
+                        <span>Garansi aman - akun ori, no ribet</span>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">💰</span>
+                        <span>Harga kompetitor? kita kasih lebih murah!</span>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; text-align: center; color: #7ec8ff;">⭐ New seller? gapapa, buktikan sendiri! ⭐</p>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact">
+            <span class="contact-label">📞 Kontak</span>
+            <a href="https://wa.me/6283192580829" class="contact-number" target="_blank">0831 9258 0829</a>
+        </div>
+
+        <!-- Mohon kerja samanya -->
+        <div class="cooperation">
+            ✨ <span>Mohon kerja samanya</span> ✨<br>
+            <span style="font-size: 1rem; font-weight: 400;">yang butuh game, langsung chat</span>
+        </div>
+
+        <div class="footer-note">
+            RzxCn • Jual Beli All Game • New Seller Semangat!
+        </div>
+    </div>
+</body>
+</html>
